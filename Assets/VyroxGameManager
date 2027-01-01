@@ -1,0 +1,43 @@
+using UnityEngine;
+
+public class VyroxGameManager : MonoBehaviour
+{
+    public static VyroxGameManager Instance;
+
+    [Header("Game Settings")]
+    public string gameName = "VYROX INDIA";
+    public int maxPlayers = 100;
+
+    public bool gameStarted = false;
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void Start()
+    {
+        Debug.Log("Welcome to " + gameName);
+        Debug.Log("Maximum Players: " + maxPlayers);
+    }
+
+    public void StartGame()
+    {
+        gameStarted = true;
+        Debug.Log("VYROX INDIA Game Started!");
+    }
+
+    public void EndGame()
+    {
+        gameStarted = false;
+        Debug.Log("VYROX INDIA Game Ended!");
+    }
+}
